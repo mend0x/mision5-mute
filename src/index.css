@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/*TODO: Configuración del modo oscuro*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+
+    /*TODO: Colores personalizados*/
+    --color-mute-marca: #a3e635;
+    --color-mute-claro: #f5f5f5;
+    --color-mute-oscuro: #111211;
+    --color-mute-panel: #ffffff;
+    --color-mute-panel-oscuro: #202320;
+    --color-mute-borde: #d4d4d4;
+    --color-mute-borde-oscuro: #404540;
+    /*TODO: Tokens de espaciado y bordes*/
+    --radius-panel: 1.5rem;
+    --spacing-section: 4rem;
+
+    /*TODO: Animación personalizada*/
+    --animate-entrada: entrada 0.8s ease-out;
+
+    @keyframes entrada {
+
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    }
+}
