@@ -1,23 +1,42 @@
 @import "tailwindcss";
 
-/*TODO: Configuración del modo oscuro*/
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
 
-    /*TODO: Colores personalizados*/
+    /* Identidad visual */
     --color-mute-marca: #a3e635;
-    --color-mute-claro: #f5f5f5;
+    --color-mute-marca-hover: #bef264;
     --color-mute-oscuro: #111211;
-    --color-mute-panel: #ffffff;
-    --color-mute-panel-oscuro: #202320;
-    --color-mute-borde: #d4d4d4;
-    --color-mute-borde-oscuro: #404540;
-    /*TODO: Tokens de espaciado y bordes*/
-    --radius-panel: 1.5rem;
-    --spacing-section: 4rem;
 
-    /*TODO: Animación personalizada*/
+    /* Colores del dispositivo */
+    --color-mute-pantalla: #080908;
+    --color-mute-carcasa: #252925;
+    --color-mute-metal: #404540;
+    --color-mute-texto-pantalla: #a3aaa3;
+    --color-mute-luz: #bef264;
+
+    /* Estados del dispositivo */
+    --color-mute-disponible: #22c55e;
+    --color-mute-estudiando: #facc15;
+    --color-mute-dnd: #ef4444;
+
+    /* Tokens semanticos del modo claro */
+    --color-fondo: #f5f5f5;
+    --color-texto: #111211;
+    --color-superficie: #ffffff;
+    --color-borde: #d4d4d4;
+    --color-secundario: #525952;
+    --color-escenario: #e8efda;
+
+    /* Tipografia */
+    --font-display: "Space Grotesk", sans-serif;
+
+    /* Espaciado y bordes */
+    --radius-panel: 1.5rem;
+    --spacing-seccion: 4rem;
+
+    /* Animacion personalizada */
     --animate-entrada: entrada 0.8s ease-out;
 
     @keyframes entrada {
@@ -33,4 +52,16 @@
         }
 
     }
+}
+
+/* Redefinicion de tokens para el modo oscuro */
+.dark {
+
+    --color-fondo: #111211;
+    --color-texto: #f5f5f5;
+    --color-superficie: #202320;
+    --color-borde: #404540;
+    --color-secundario: #b7bdb7;
+    --color-escenario: #202320;
+
 }

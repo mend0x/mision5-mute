@@ -5,18 +5,38 @@ import Pie from './components/Pie'
 
 export default function AppMute(){
 
-    const [oscuro, setOscuro] = useState(false)
+    const [oscuro, setOscuro] = useState(() => {
+
+        const temaGuardado = localStorage.getItem("mute-tema")
+
+        if(temaGuardado !== null){
+            return temaGuardado === "oscuro"
+        }
+
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+
+    })
 
     function cambiarTema(){
-        setOscuro(!oscuro)
+
+        const nuevoTema = !oscuro
+
+        setOscuro(nuevoTema)
+
+        localStorage.setItem(
+            "mute-tema",
+            nuevoTema ? "oscuro" : "claro"
+        )
+
     }
 
     return(
+
         <div className={oscuro ? "dark" : ""}>
 
-            <div className="min-h-screen bg-mute-claro text-mute-oscuro dark:bg-mute-oscuro dark:text-mute-claro">
+            <div className="min-h-screen bg-fondo text-texto">
 
-                <Cabecera 
+                <Cabecera
                     oscuro={oscuro}
                     cambiarTema={cambiarTema}
                 />
@@ -28,5 +48,6 @@ export default function AppMute(){
             </div>
 
         </div>
+
     )
 }

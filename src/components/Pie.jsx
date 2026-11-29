@@ -1,16 +1,22 @@
 export default function Pie(){
 
     return(
-        <footer className="flex flex-col md:flex-row items-center justify-between gap-4 border-t border-mute-borde dark:border-mute-borde-oscuro px-6 py-6 text-center">
 
-            <p className="text-xl font-black">
-                MUTE.
-            </p>
+        <footer className="border-t border-borde bg-superficie">
 
-            <p className="text-sm">
-                © 2026 MUTE. Diseñado para concentrarte.
-            </p>
+            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-6 text-center md:flex-row md:px-8">
+
+                <p className="font-display text-xl font-bold">
+                    MUTE.
+                </p>
+
+                <p className="text-sm text-secundario">
+                    © 2026 MUTE. Diseñado para concentrarte.
+                </p>
+
+            </div>
 
         </footer>
+
     )
 }
